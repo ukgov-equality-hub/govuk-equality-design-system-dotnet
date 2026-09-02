@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       github_action_run_attempt: ${{ steps.save_github_action_run_attempt.outputs.test }}
+    permissions: 
+      id-token: write
     steps:
       - name: 'Checkout Code'
         uses: actions/checkout@v4
@@ -58,9 +60,15 @@ jobs:
           dotnet pack --configuration Release --output ./pack-output/
         working-directory: GovUkDesignSystemDotNet
 
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+            
       - name: 'Push library to Nuget.org'
         run: |
-          dotnet nuget push *.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+          dotnet nuget push *.nupkg --api-key ${{steps.nuget_login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
         working-directory: GovUkDesignSystemDotNet/pack-output/
 
       - name: 'Publish .Net code (demo website)'
