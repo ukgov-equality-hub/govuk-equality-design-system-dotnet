@@ -1,3 +1,5 @@
+using GovUkDesignSystemDotNet;
+
 namespace GovUkDesignSystemDotNetDemo;
 
 public class Program
@@ -7,7 +9,10 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews(options =>
+        {
+            options.ModelMetadataDetailsProviders.Add(new GovUkDataBindingErrorTextProvider());
+        });
 
         var app = builder.Build();
 
