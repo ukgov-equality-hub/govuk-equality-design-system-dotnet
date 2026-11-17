@@ -13,7 +13,7 @@ internal static class ExpressionHelpers
         return memberExpression.Member as PropertyInfo;
     }
 
-    public static TProperty GetPropertyValueFromModelAndExpression<TModel, TProperty>(
+    internal static TProperty GetPropertyValueFromModelAndExpression<TModel, TProperty>(
         TModel model,
         Expression<Func<TModel, TProperty>> propertyLambdaExpression)
         where TModel : class

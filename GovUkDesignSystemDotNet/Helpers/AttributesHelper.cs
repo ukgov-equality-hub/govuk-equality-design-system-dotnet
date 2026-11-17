@@ -1,13 +1,12 @@
 ﻿using System.Reflection;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 namespace GovUkDesignSystemDotNet.Helpers;
 
-public static class AttributesHelper
+internal static class AttributesHelper
 {
-    public static IHtmlContent ToHtmlTagAttributes(
+    internal static IHtmlContent ToHtmlTagAttributes(
         this Dictionary<string, string> attributesDictionary,
         IHtmlHelper html)
     {
@@ -25,7 +24,7 @@ public static class AttributesHelper
         return html.Raw(attributesString);
     }
 
-    public static void AddI18nAttribute(
+    internal static void AddI18nAttribute(
         this Dictionary<string, string> attributesDictionary,
         string key,
         string message)
@@ -36,7 +35,7 @@ public static class AttributesHelper
         }
     }
     
-    public static void AddI18nAttributes(
+    internal static void AddI18nAttributes(
         this Dictionary<string, string> attributesDictionary,
         string key,
         PluralisationOptions messages)
@@ -52,7 +51,7 @@ public static class AttributesHelper
         }
     }
     
-    public static TAttributeType GetSingleCustomAttribute<TAttributeType>(MemberInfo property)
+    internal static TAttributeType GetSingleCustomAttribute<TAttributeType>(MemberInfo property)
         where TAttributeType : Attribute
     {
         return property.GetCustomAttributes(typeof(TAttributeType)).SingleOrDefault() as TAttributeType;

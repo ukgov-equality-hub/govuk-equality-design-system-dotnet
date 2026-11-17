@@ -33,7 +33,7 @@ internal static class ModelStateHelpers
     /// <summary>
     /// Get the value to put in the input from the post data if possible, otherwise use the value in the model
     /// </summary>
-    public static TEnum? GetNullableEnumValueFromModelStateOrModel<TModel, TEnum>(
+    internal static TEnum? GetNullableEnumValueFromModelStateOrModel<TModel, TEnum>(
         ModelStateEntry modelStateEntry,
         TModel model,
         Expression<Func<TModel, TEnum?>> propertyExpression)
@@ -53,7 +53,7 @@ internal static class ModelStateHelpers
     /// <summary>
     /// Get the value to put in the input from the post data if possible, otherwise use the value in the model
     /// </summary>
-    public static List<TEnum> GetListOfEnumValuesFromModelStateOrModel<TModel, TEnum>(
+    internal static List<TEnum> GetListOfEnumValuesFromModelStateOrModel<TModel, TEnum>(
         ModelStateEntry modelStateEntry,
         TModel model,
         Expression<Func<TModel, List<TEnum>>> propertyLambdaExpression
@@ -85,7 +85,7 @@ internal static class ModelStateHelpers
     /// <summary>
     /// Get the value to put in the input from the post data if possible, otherwise use the value in the model
     /// </summary>
-    public static List<string> GetListOfStringValuesFromModelStateOrModel<TModel>(
+    internal static List<string> GetListOfStringValuesFromModelStateOrModel<TModel>(
         ModelStateEntry modelStateEntry,
         TModel model,
         Expression<Func<TModel, List<string>>> propertyLambdaExpression)
@@ -112,7 +112,7 @@ internal static class ModelStateHelpers
     /// <summary>
     /// Get the value to put in the input from the post data if possible, otherwise use the value in the model
     /// </summary>
-    public static bool GetCheckboxBoolValueFromModelStateOrModel<TModel>(
+    internal static bool GetCheckboxBoolValueFromModelStateOrModel<TModel>(
         ModelStateEntry modelStateEntry,
         TModel model,
         Expression<Func<TModel, bool>> propertyLambdaExpression)
@@ -141,7 +141,7 @@ internal static class ModelStateHelpers
     /// <summary>
     /// If modelStateEntry contains any errors add them to target
     /// </summary>
-    public static ErrorMessageViewModel GetErrorMessages(ModelStateEntry modelStateEntry)
+    internal static ErrorMessageViewModel GetErrorMessages(ModelStateEntry modelStateEntry)
     {
         if (modelStateEntry != null && modelStateEntry.Errors.Count > 0)
         {

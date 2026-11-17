@@ -131,7 +131,7 @@ internal static class InteractiveComponentsHelper
         viewModel.ErrorMessage = ModelStateHelpers.GetErrorMessages(modelStateEntry);
     }
 
-    public static void PopulateViewModelForErrorSummary(
+    internal static void PopulateViewModelForErrorSummary(
         ModelStateDictionary modelState,
         List<string> optionalOrderOfPropertyNamesInTheView,
         ref ErrorSummaryViewModel viewModel)
